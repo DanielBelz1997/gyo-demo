@@ -6,8 +6,8 @@ from app.schemas import Invoice
 router = APIRouter(prefix="/invoices", tags=["invoices"])
 
 INVOICES = [
-    Invoice(id=1, customer_email="a@example.com", amount_cents=1200, notes="first order"),
-    Invoice(id=2, customer_email="b@example.com", amount_cents=4500, notes=None),
+    Invoice(id=1, customer_email="a@example.com", amount_cents=1200),
+    Invoice(id=2, customer_email="b@example.com", amount_cents=4500),
 ]
 
 

@@ -14,7 +14,6 @@ def test_list_invoices():
     response = client.get("/api/invoices", headers=AUTH)
 
     assert response.status_code == 200
-    assert response.json()[0]["notes"] == "first order"
 
 
 def test_delete_needs_admin():

@@ -10,4 +10,3 @@ class InvoiceModel(Base):
     id = Column(Integer, primary_key=True)
     customer_email = Column(String, nullable=False)
     amount_cents = Column(Integer, nullable=False)
-    notes = Column(String, nullable=True)
