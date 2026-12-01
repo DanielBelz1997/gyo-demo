@@ -1,0 +1,25 @@
+name: Gyo (demo build)
+description: Runs a pinned demo build of Gyo on the pull request and posts the card.
+inputs:
+  mode:
+    description: "warn: the gyo check run is always neutral. block-red: it fails when the card is red."
+    required: false
+    default: warn
+runs:
+  using: composite
+  steps:
+    - name: Verify the Gyo binary
+      shell: bash
+      working-directory: ${{ github.action_path }}/bin
+      run: sha256sum --check gyo.sha256
+    - name: Check out the PR base
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: git -C "$GITHUB_WORKSPACE" worktree add --detach "$RUNNER_TEMP/gyo-base" "$BASE_SHA"
+    - name: Publish the card
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        GYO_MODE: ${{ inputs.mode }}
+      run: '"$GITHUB_ACTION_PATH/bin/gyo" action --base "$RUNNER_TEMP/gyo-base" --head "$GITHUB_WORKSPACE" --mode "$GYO_MODE"'

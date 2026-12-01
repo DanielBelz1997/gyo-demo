@@ -11,8 +11,6 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
     return {"id": 1, "email": "demo@example.com", "role": "member"}
 
 
-def require_admin(user: dict = Depends(get_current_user)) -> dict:
+def ensure_admin(user: dict) -> None:
     if user["role"] != "admin":
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admins only")
-
-    return user

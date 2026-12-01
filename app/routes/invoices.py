@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends
 
-from app.auth import get_current_user, require_admin
+from app.auth import ensure_admin, get_current_user
 from app.schemas import Invoice
 
 router = APIRouter(prefix="/invoices", tags=["invoices"])
@@ -21,6 +21,15 @@ def get_invoice(invoice_id: int, user: dict = Depends(get_current_user)) -> Invo
     return next(invoice for invoice in INVOICES if invoice.id == invoice_id)
 
 
+@router.post("/{invoice_id}/void")
+def void_invoice(invoice_id: int, user: dict = Depends(get_current_user)) -> dict:
+    ensure_admin(user)
+
+    return {"voided": invoice_id}
+
+
 @router.delete("/{invoice_id}")
-def delete_invoice(invoice_id: int, admin: dict = Depends(require_admin)) -> dict:
+def delete_invoice(invoice_id: int, user: dict = Depends(get_current_user)) -> dict:
+    ensure_admin(user)
+
     return {"deleted": invoice_id}

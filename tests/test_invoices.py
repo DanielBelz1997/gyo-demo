@@ -17,5 +17,13 @@ def test_list_invoices():
     assert response.json()[0]["notes"] == "first order"
 
 
+def test_get_invoice():
+    assert client.get("/api/invoices/1", headers=AUTH).status_code == 200
+
+
+def test_void_needs_admin():
+    assert client.post("/api/invoices/1/void", headers=AUTH).status_code == 403
+
+
 def test_delete_needs_admin():
     assert client.delete("/api/invoices/1", headers=AUTH).status_code == 403
