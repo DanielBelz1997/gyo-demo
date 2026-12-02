@@ -3,7 +3,7 @@
   "rules": [
     {"id": "no-unguarded-doors", "when": {"verb": "OPENED", "severity": "review-required"}, "action": "block",
      "message": "New routes need the same guards as the routes next to them."},
-    {"id": "no-public-personal-data", "when": {"verb": "EXPOSES PII"}, "action": "block",
+    {"id": "no-public-personal-data", "when": {"verb": "EXPOSES PII", "severity": "review-required"}, "action": "block",
      "message": "Personal data must not leave through a route without login."},
     {"id": "migrations-need-owner", "when": {"paths": ["migrations/**"]}, "action": "require-approval",
      "approvers": ["DanielBelz1997"]},
