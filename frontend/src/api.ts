@@ -12,3 +12,15 @@ export async function fetchInvoices(): Promise<Invoice[]> {
 
   return response.json();
 }
+
+export async function refundInvoice(invoiceId: number): Promise<Invoice> {
+  const response = await fetch(`/api/invoices/${invoiceId}/refund`, { method: "POST", headers });
+
+  return response.json();
+}
+
+export async function exportInvoices(): Promise<Invoice[]> {
+  const response = await fetch("/api/invoices/export");
+
+  return response.json();
+}

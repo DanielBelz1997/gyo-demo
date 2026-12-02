@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, DateTime, Integer, String
 from sqlalchemy.orm import declarative_base
 
 Base = declarative_base()
@@ -10,4 +10,4 @@ class InvoiceModel(Base):
     id = Column(Integer, primary_key=True)
     customer_email = Column(String, nullable=False)
     amount_cents = Column(Integer, nullable=False)
-    notes = Column(String, nullable=True)
+    refunded_at = Column(DateTime, nullable=True)
