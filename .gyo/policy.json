@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    {"id": "no-unguarded-doors", "when": {"verb": "OPENED", "severity": "review-required"}, "action": "block",
+     "message": "New routes need a login guard."},
+    {"id": "no-public-personal-data", "when": {"verb": "EXPOSES PII"}, "action": "block",
+     "message": "Personal data must not leave through a route without login."},
+    {"id": "migrations-need-owner", "when": {"paths": ["migrations/**"]}, "action": "require-approval",
+     "approvers": ["DanielBelz1997"]},
+    {"id": "ci-changes-need-owner", "when": {"paths": [".github/workflows/**", "Dockerfile", "docker-compose.yml"]}, "action": "require-approval",
+     "approvers": ["DanielBelz1997"]}
+  ]
+}
