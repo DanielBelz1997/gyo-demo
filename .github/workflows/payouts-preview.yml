@@ -1,0 +1,19 @@
+name: Payouts preview
+
+on: pull_request_target
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: tj-actions/changed-files@main
+      - run: echo "Preview for ${{ github.event.pull_request.title }}"
+      - run: pip install -r requirements.txt && pytest
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_TEST_KEY }}
