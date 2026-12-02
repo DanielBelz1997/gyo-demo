@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "accept": [
+    { "kind": "new-destination", "subject": "api.stripe.com", "reason": "Stripe is our payment provider, approved by finance" }
+  ]
+}
